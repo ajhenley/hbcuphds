@@ -211,3 +211,34 @@ def correlations(inst: pd.DataFrame) -> pd.DataFrame:
         rows.append({"Measure": label, "Spearman ρ with yield": round(rho, 2),
                      "Schools": len(sub)})
     return pd.DataFrame(rows)
+
+
+def _clean(v):
+    return float(v) if _isnum(v) else None
+
+
+def profile_facts(inst: pd.DataFrame, fields: pd.DataFrame, name: str) -> dict:
+    r = inst[inst.nsf_name == name].iloc[0]
+    iyr, source = yield_value(r)
+    pool = with_yield(inst[inst.in_table2 | inst.in_table8])
+    measures = {}
+    for m in MEASURES:
+        measures[m] = {"value": _clean(r[m]),
+                       "hbcu_median": _clean(pool[pool.hbcu][m].median()),
+                       "other_median": _clean(pool[~pool.hbcu][m].median())}
+    fa = fields[fields.nsf_name == name]
+    return {
+        "display_name": r["display_name"],
+        "hbcu": bool(r["hbcu"]),
+        "count": int(r["count"]) if _isnum(r["count"]) else None,
+        "count_rank": int(r["count_rank"]) if _isnum(r["count_rank"]) else None,
+        "iyr": iyr,
+        "iyr_source": source,
+        "iyr_published": float(r["iyr_published"]) if _isnum(r["iyr_published"]) else None,
+        "iyr_rank_published": int(r["iyr_rank_published"]) if _isnum(r["iyr_rank_published"]) else None,
+        "iyr_computed": float(r["iyr_computed"]) if _isnum(r["iyr_computed"]) else None,
+        "black_ba": int(r["black_ba_2001_11"]) if _isnum(r["black_ba_2001_11"]) else None,
+        "iyr_flag": r["iyr_flag"] if isinstance(r["iyr_flag"], str) else "",
+        "field_appearances": [(f, int(k), int(c)) for f, k, c in zip(fa.field, fa["rank"], fa["count"])],
+        "measures": measures,
+    }

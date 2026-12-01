@@ -51,3 +51,27 @@ def test_rank_shift_and_other_figures_build():
 def test_truncation_note_text():
     assert TRUNCATION_NOTE == ("These schools are here because they appear on NSF's top-50 count or top-50 yield "
                                "lists, not as a random sample. Patterns describe this group only and are not causal.")
+
+
+from app_helpers import profile_facts  # noqa: E402
+
+
+def test_profile_howard():
+    p = profile_facts(INST, FIELDS, "Howard U.")
+    assert p["count"] == 403 and p["count_rank"] == 1 and p["iyr_source"] == "computed"
+    assert 3.2 < p["iyr"] < 3.4 and p["iyr_flag"] == ""
+    assert len(p["field_appearances"]) >= 6
+    assert set(p["measures"]["admit_rate"]) == {"value", "hbcu_median", "other_median"}
+
+
+def test_profile_table3_only_school():
+    listed = set(INST[INST.in_table2 | INST.in_table8].nsf_name)
+    name = next(n for n in FIELDS.nsf_name.unique() if n not in listed)
+    p = profile_facts(INST, FIELDS, name)
+    assert p["count_rank"] is None and p["iyr"] is None and p["count"] is None
+    assert p["field_appearances"]
+
+
+def test_profile_published_yield_school():
+    p = profile_facts(INST, FIELDS, "Spelman C.")
+    assert p["iyr_source"] == "published" and p["iyr"] == 7.9 and p["iyr_computed"] is not None

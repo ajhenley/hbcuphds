@@ -22,3 +22,18 @@ def test_app_tabs_render():
 def test_national_share_tile_shown():
     at = run_app()
     assert any("25.7%" in m.value for m in at.markdown)
+
+
+def test_methods_tab_shows_validation():
+    at = run_app()
+    assert "Data & methods" in [t.label for t in at.tabs]
+    texts = [m.value for m in at.markdown]
+    assert any("reconstructed from IPEDS" in t for t in texts)
+    assert any("50 of 50" in t for t in texts)
+
+
+def test_profile_tab_for_table3_only_school():
+    at = run_app()
+    at.sidebar.selectbox[0].set_value("Alabama A&M U.").run()
+    assert not at.exception
+    assert any("—" in m.value for m in at.markdown)
