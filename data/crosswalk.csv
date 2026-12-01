@@ -1,0 +1,88 @@
+nsf_name,unitid,ipeds_name,city,state,confidence,combined,note
+Howard U.,131520,Howard University,Washington,DC,high,False,
+Spelman C.,141060,Spelman College,Atlanta,GA,high,False,
+Florida A&M U.,133650,Florida Agricultural and Mechanical University,Tallahassee,FL,resolved,False,Florida A&M = Florida Agricultural and Mechanical University
+North Carolina Agricultural and Technical State U.,199102,North Carolina A & T State University,Greensboro,NC,resolved,False,verified by name and city (Greensboro)
+Hampton U.,232265,Hampton University,Hampton,VA,high,False,
+Jackson State U.,175856,Jackson State University,Jackson,MS,high,False,
+"Southern U. and A&M C., Baton Rouge",160621,Southern University and A & M College,Baton Rouge,LA,resolved,False,"main campus, Baton Rouge"
+Morehouse C.,140553,Morehouse College,Atlanta,GA,high,False,
+"U. Maryland, College Park",163286,University of Maryland-College Park,College Park,MD,high,False,
+"U. North Carolina, Chapel Hill",199120,University of North Carolina at Chapel Hill,Chapel Hill,NC,high,False,
+U. Florida,134130,University of Florida,Gainesville,FL,high,False,
+"U. Maryland, Baltimore County",163268,University of Maryland-Baltimore County,Baltimore,MD,high,False,
+"U. Michigan, Ann Arbor",170976,University of Michigan-Ann Arbor,Ann Arbor,MI,high,False,
+Xavier U. Louisiana,160904,Xavier University of Louisiana,New Orleans,LA,high,False,
+Florida State U.,134097,Florida State University,Tallahassee,FL,high,False,
+Morgan State U.,163453,Morgan State University,Baltimore,MD,high,False,
+"U. Illinois, Urbana-Champaign",145637,University of Illinois at Urbana-Champaign,Champaign,IL,high,False,
+"U. Virginia, Charlottesville",234076,University of Virginia-Main Campus,Charlottesville,VA,resolved,False,main campus
+Tuskegee U.,102377,Tuskegee University,Tuskegee,AL,high,False,
+U. Southern Mississippi,176372,University of Southern Mississippi,Hattiesburg,MS,high,False,
+Tennessee State U.,221838,Tennessee State University,Nashville,TN,high,False,
+"Louisiana State U., Baton Rouge",159391,Louisiana State University and Agricultural & Mechanical College,Baton Rouge,LA,resolved,False,"LSU and A&M College, Baton Rouge"
+Michigan State U.,171100,Michigan State University,East Lansing,MI,high,False,
+Clark Atlanta U.,138947,Clark Atlanta University,Atlanta,GA,high,False,
+"Rutgers, State U. New Jersey, New Brunswick",186380,Rutgers University-New Brunswick,New Brunswick,NJ,resolved,False,verified by name
+Harvard U.,166027,Harvard University,Cambridge,MA,high,False,
+Mississippi State U.,176080,Mississippi State University,Mississippi State,MS,high,False,
+Temple U.,216339,Temple University,Philadelphia,PA,high,False,
+Cornell U.,190415,Cornell University,Ithaca,NY,high,False,
+Georgia State U.,139940,Georgia State University,Atlanta,GA,high,False,
+Stanford U.,243744,Stanford University,Stanford,CA,high,False,
+North Carolina Central U.,199157,North Carolina Central University,Durham,NC,high,False,
+U. Georgia,139959,University of Georgia,Athens,GA,high,False,
+Oakwood U.,101912,Oakwood University,Huntsville,AL,high,False,
+"Ohio State U., Columbus",204796,Ohio State University-Main Campus,Columbus,OH,resolved,False,"main campus, Columbus"
+North Carolina State U.,199193,North Carolina State University at Raleigh,Raleigh,NC,resolved,False,NC State at Raleigh
+"Pennsylvania State U., University Park and Hershey Medical Center",214777,Pennsylvania State University-Main Campus,University Park,PA,resolved,True,"NSF combines University Park and Hershey; Hershey College of Medicine (214616) awards no bachelor's degrees, so main campus only"
+"Texas A&M U., College Station and Health Science Center",228723,Texas A & M University-College Station,College Station,TX,resolved,True,NSF combines College Station and Health Science Center; both IPEDS units summed
+Alcorn State U.,175342,Alcorn State University,Alcorn State,MS,high,False,
+Prairie View A&M U.,227526,Prairie View A & M University,Prairie View,TX,high,False,
+Norfolk State U.,232937,Norfolk State University,Norfolk,VA,high,False,
+U. Pennsylvania,215062,University of Pennsylvania,Philadelphia,PA,high,False,
+"U. South Carolina, Columbia",218663,University of South Carolina-Columbia,Columbia,SC,high,False,
+"U. California, Berkeley",110635,University of California-Berkeley,Berkeley,CA,high,False,
+Duke U.,198419,Duke University,Durham,NC,high,False,
+"U. Texas, Austin",228778,The University of Texas at Austin,Austin,TX,high,False,
+"U. Alabama, Birmingham",100663,University of Alabama at Birmingham,Birmingham,AL,high,False,
+U. Memphis,220862,University of Memphis,Memphis,TN,high,False,
+Alabama State U.,100724,Alabama State University,Montgomery,AL,high,False,
+"CUNY, Hunter C.",190594,CUNY Hunter College,New York,NY,high,False,
+Massachusetts Institute of Technology,166683,Massachusetts Institute of Technology,Cambridge,MA,high,False,
+"Williams C., Williamstown",168342,Williams College,Williamstown,MA,resolved,False,verified by name and city
+Oberlin C.,204501,Oberlin College,Oberlin,OH,high,False,
+Princeton U.,186131,Princeton University,Princeton,NJ,high,False,
+Wesleyan U.,130697,Wesleyan University,Middletown,CT,high,False,
+Rice U.,227757,Rice University,Houston,TX,high,False,
+Swarthmore C.,216287,Swarthmore College,Swarthmore,PA,high,False,
+Yale U.,130794,Yale University,New Haven,CT,high,False,
+U. Rochester,195030,University of Rochester,Rochester,NY,high,False,
+Brown U.,217156,Brown University,Providence,RI,high,False,
+Dartmouth C.,182670,Dartmouth College,Hanover,NH,high,False,
+Wellesley C.,168218,Wellesley College,Wellesley,MA,high,False,
+"Rensselaer Polytechnic Institute, Troy",194824,Rensselaer Polytechnic Institute,Troy,NY,resolved,False,verified by name and city
+Agnes Scott C.,138600,Agnes Scott College,Decatur,GA,high,False,
+Carnegie Mellon U.,211440,Carnegie Mellon University,Pittsburgh,PA,high,False,
+Wake Forest U.,199847,Wake Forest University,Winston Salem,NC,high,False,
+U. Chicago,144050,University of Chicago,Chicago,IL,high,False,
+Andrews U.,168740,Andrews University,Berrien Springs,MI,high,False,
+Emory U.,139658,Emory University,Atlanta,GA,high,False,
+Tougaloo C.,176406,Tougaloo College,Tougaloo,MS,high,False,
+Columbia U. in the City of New York,190150,Columbia University in the City of New York,New York,NY,high,False,
+Northwestern U.,147767,Northwestern University,Evanston,IL,high,False,
+"Washington U., Saint Louis",179867,Washington University in St Louis,Saint Louis,MO,resolved,False,verified by name and city
+Vanderbilt U.,221999,Vanderbilt University,Nashville,TN,high,False,
+Fisk U.,220181,Fisk University,Nashville,TN,high,False,
+C. of William and Mary,231624,College of William and Mary,Williamsburg,VA,high,False,
+Johns Hopkins U.,162928,Johns Hopkins University,Baltimore,MD,high,False,
+Iowa State U.,153603,Iowa State University,Ames,IA,high,False,
+Marquette U.,239105,Marquette University,Milwaukee,WI,high,False,
+Georgia Institute of Technology,139755,Georgia Institute of Technology-Main Campus,Atlanta,GA,resolved,False,"main campus, Atlanta"
+U. Wisconsin-Madison,240444,University of Wisconsin-Madison,Madison,WI,high,False,
+Clemson U.,217882,Clemson University,Clemson,SC,high,False,
+Georgetown U.,131496,Georgetown University,Washington,DC,high,False,
+U. Notre Dame,152080,University of Notre Dame,Notre Dame,IN,high,False,
+Alabama A&M U.,100654,Alabama A & M University,Normal,AL,high,False,
+"CUNY, City C.",190567,CUNY City College,New York,NY,high,False,
+"Texas A&M U., College Station and Health Science Center",223214,Texas A&M Health Science Center,Bryan,TX,resolved,True,Health Science Center half of combined NSF entry
