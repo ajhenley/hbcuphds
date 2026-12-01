@@ -1,0 +1,83 @@
+field,nsf_name,rank,count,control,carnegie_2018,hbcu,is_stem
+Life sciences,"U. Maryland, Baltimore County",1,89,Public,R2: doctoral universities,False,True
+Life sciences,Spelman C.,2,87,Private,Baccalaureate colleges: arts and sciences focus,True,True
+Life sciences,Howard U.,3,82,Private,R2: doctoral universities,True,True
+Life sciences,Florida A&M U.,4,68,Public,R2: doctoral universities,True,True
+Life sciences,Xavier U. Louisiana,5,67,Private,M3: master's institutions - smaller programs,True,True
+Life sciences,U. Florida,6,63,Public,R1: doctoral universities,False,True
+Life sciences,North Carolina Agricultural and Technical State U.,7,60,Public,R2: doctoral universities,True,True
+Life sciences,Jackson State U.,8,59,Public,R2: doctoral universities,True,True
+Life sciences,Tuskegee U.,9,49,Private,M2: master's institutions - medium programs,True,True
+Life sciences,"U. Maryland, College Park",9,49,Public,R1: doctoral universities,False,True
+Life sciences,"U. North Carolina, Chapel Hill",9,49,Public,R1: doctoral universities,False,True
+Physical sciences and earth sciences,Morehouse C.,1,22,Private,Baccalaureate colleges: arts and sciences focus,True,True
+Physical sciences and earth sciences,Florida A&M U.,2,18,Public,R2: doctoral universities,True,True
+Physical sciences and earth sciences,Xavier U. Louisiana,3,17,Private,M3: master's institutions - smaller programs,True,True
+Physical sciences and earth sciences,Hampton U.,4,16,Private,R2: doctoral universities,True,True
+Physical sciences and earth sciences,Howard U.,4,16,Private,R2: doctoral universities,True,True
+Physical sciences and earth sciences,Jackson State U.,6,14,Public,R2: doctoral universities,True,True
+Physical sciences and earth sciences,Alabama A&M U.,7,10,Public,M1: master's institutions - larger programs,True,True
+Physical sciences and earth sciences,North Carolina State U.,7,10,Public,R1: doctoral universities,False,True
+Physical sciences and earth sciences,"Southern U. and A&M C., Baton Rouge",7,10,Public,M1: master's institutions - larger programs,True,True
+Physical sciences and earth sciences,"U. Maryland, Baltimore County",7,10,Public,R2: doctoral universities,False,True
+Mathematics and computer sciences,"U. Maryland, Baltimore County",1,16,Public,R2: doctoral universities,False,True
+Mathematics and computer sciences,Spelman C.,2,14,Private,Baccalaureate colleges: arts and sciences focus,True,True
+Mathematics and computer sciences,North Carolina Agricultural and Technical State U.,3,13,Public,R2: doctoral universities,True,True
+Mathematics and computer sciences,Morehouse C.,4,12,Private,Baccalaureate colleges: arts and sciences focus,True,True
+Mathematics and computer sciences,Jackson State U.,5,8,Public,R2: doctoral universities,True,True
+Mathematics and computer sciences,Florida A&M U.,6,7,Public,R2: doctoral universities,True,True
+Mathematics and computer sciences,Howard U.,6,7,Private,R2: doctoral universities,True,True
+Mathematics and computer sciences,Morgan State U.,6,7,Public,R2: doctoral universities,True,True
+Mathematics and computer sciences,Georgia Institute of Technology,9,6,Public,R1: doctoral universities,False,True
+Mathematics and computer sciences,U. Florida,9,6,Public,R1: doctoral universities,False,True
+Psychology and social sciences,Howard U.,1,118,Private,R2: doctoral universities,True,False
+Psychology and social sciences,Spelman C.,2,107,Private,Baccalaureate colleges: arts and sciences focus,True,False
+Psychology and social sciences,Hampton U.,3,62,Private,R2: doctoral universities,True,False
+Psychology and social sciences,"U. Maryland, College Park",4,59,Public,R1: doctoral universities,False,False
+Psychology and social sciences,Florida A&M U.,5,49,Public,R2: doctoral universities,True,False
+Psychology and social sciences,"U. North Carolina, Chapel Hill",6,47,Public,R1: doctoral universities,False,False
+Psychology and social sciences,Morehouse C.,7,45,Private,Baccalaureate colleges: arts and sciences focus,True,False
+Psychology and social sciences,Stanford U.,8,40,Private,R1: doctoral universities,False,False
+Psychology and social sciences,U. Pennsylvania,9,39,Private,R1: doctoral universities,False,False
+Psychology and social sciences,Harvard U.,10,38,Private,R1: doctoral universities,False,False
+Engineering,North Carolina Agricultural and Technical State U.,1,59,Public,R2: doctoral universities,True,True
+Engineering,Morgan State U.,2,43,Public,R2: doctoral universities,True,True
+Engineering,"U. Maryland, Baltimore County",3,42,Public,R2: doctoral universities,False,True
+Engineering,"U. Maryland, College Park",4,40,Public,R1: doctoral universities,False,True
+Engineering,Georgia Institute of Technology,5,33,Public,R1: doctoral universities,False,True
+Engineering,Massachusetts Institute of Technology,6,31,Private,R1: doctoral universities,False,True
+Engineering,"CUNY, City C.",7,28,Public,R2: doctoral universities,False,True
+Engineering,U. Florida,7,28,Public,R1: doctoral universities,False,True
+Engineering,Florida A&M U.,9,27,Public,R2: doctoral universities,True,True
+Engineering,Howard U.,10,24,Private,R2: doctoral universities,True,True
+Education,Jackson State U.,1,110,Public,R2: doctoral universities,True,False
+Education,Florida A&M U.,2,93,Public,R2: doctoral universities,True,False
+Education,"Southern U. and A&M C., Baton Rouge",3,92,Public,M1: master's institutions - larger programs,True,False
+Education,Spelman C.,4,84,Private,Baccalaureate colleges: arts and sciences focus,True,False
+Education,Hampton U.,5,80,Private,R2: doctoral universities,True,False
+Education,Howard U.,5,80,Private,R2: doctoral universities,True,False
+Education,U. Southern Mississippi,7,70,Public,R1: doctoral universities,False,False
+Education,Mississippi State U.,8,68,Public,R1: doctoral universities,False,False
+Education,"U. North Carolina, Chapel Hill",9,66,Public,R1: doctoral universities,False,False
+Education,North Carolina Agricultural and Technical State U.,10,64,Public,R2: doctoral universities,True,False
+Humanities and arts,Spelman C.,1,43,Private,Baccalaureate colleges: arts and sciences focus,True,False
+Humanities and arts,Howard U.,2,39,Private,R2: doctoral universities,True,False
+Humanities and arts,Florida A&M U.,3,37,Public,R2: doctoral universities,True,False
+Humanities and arts,Morehouse C.,4,34,Private,Baccalaureate colleges: arts and sciences focus,True,False
+Humanities and arts,Harvard U.,5,25,Private,R1: doctoral universities,False,False
+Humanities and arts,Florida State U.,6,19,Public,R1: doctoral universities,False,False
+Humanities and arts,"U. Virginia, Charlottesville",6,19,Public,R1: doctoral universities,False,False
+Humanities and arts,North Carolina Central U.,8,18,Public,M1: master's institutions - larger programs,True,False
+Humanities and arts,"U. North Carolina, Chapel Hill",8,18,Public,R1: doctoral universities,False,False
+Humanities and arts,Hampton U.,10,16,Private,R2: doctoral universities,True,False
+Humanities and arts,Princeton U.,10,16,Private,R1: doctoral universities,False,False
+Other,Florida A&M U.,1,41,Public,R2: doctoral universities,True,False
+Other,Howard U.,2,37,Private,R2: doctoral universities,True,False
+Other,North Carolina Agricultural and Technical State U.,3,30,Public,R2: doctoral universities,True,False
+Other,Spelman C.,4,28,Private,Baccalaureate colleges: arts and sciences focus,True,False
+Other,Hampton U.,5,20,Private,R2: doctoral universities,True,False
+Other,"U. Michigan, Ann Arbor",6,19,Public,R1: doctoral universities,False,False
+Other,"U. North Carolina, Chapel Hill",7,18,Public,R1: doctoral universities,False,False
+Other,Florida State U.,8,17,Public,R1: doctoral universities,False,False
+Other,Morgan State U.,8,17,Public,R2: doctoral universities,True,False
+Other,"U. Maryland, College Park",8,17,Public,R1: doctoral universities,False,False

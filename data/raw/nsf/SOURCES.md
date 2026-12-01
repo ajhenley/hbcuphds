@@ -50,3 +50,23 @@ notes. Combined NSF entries:
   awards no bachelor's degrees.
 - Texas A&M "College Station and Health Science Center" → 228723 + 223214, summed (TAMHSC: 14 Black bachelor's, 2001–11).
 Spot-checked and confirmed by Alton J. Henley, 2026-12-01.
+
+## Institution characteristics (around 2010, the middle of the bachelor's window)
+
+| Measure | Source | Definition |
+|---|---|---|
+| admit_rate | IPEDS IC2010 | ADMSSN ÷ APPLCN (fall 2010 first-time applicants) |
+| black_share_ug | IPEDS EF2010A | EFBKAAT ÷ EFTOTLT, EFALEVEL 2 (all undergraduates, fall 2010) |
+| pell_share | IPEDS SFA0910 | UPGRNTN ÷ (UPGRNTN × 100 ÷ UPGRNTP): share of undergraduates receiving Pell, 2009–10 |
+| instr_spend_per_fte | IPEDS F0910_F1A / F0910_F2 + EFIA2010 | instruction expenses (F1C011 public, F2E011 private) ÷ (FTEUG + FTEGD) |
+| endowment_per_fte | same | end-of-year endowment assets (F1H02 / F2H02) ÷ FTE |
+| rd_total_k | NSF HERD FY2010 | total R&D expenditures, question 01.g, $ thousands |
+
+For combined campuses, counts and dollars are summed before the ratios are taken. HERD 2010 leaves the IPEDS
+UNITID blank for five institutions, which are mapped by HERD inst_id (`HERD_UNITID_FIX` in
+`pipeline/characteristics.py`): Texas A&M, Ohio State, Johns Hopkins, William & Mary, Vanderbilt. Oakwood
+University has no HERD full-survey record, so its R&D is missing. Percentages exclude students of unknown race,
+which lowers the Black share at some HBCUs (for example, Spelman 88%: 188 of 2,177 undergraduates had unknown race in fall 2010).
+
+Raw files: IPEDS from https://nces.ed.gov/ipeds/datacenter/data/{FILE}.zip. HERD 2010 from
+https://ncses.nsf.gov/821/assets/0/files/higher_education_r_and_d_2010.zip

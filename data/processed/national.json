@@ -1,0 +1,19 @@
+{
+  "us_total": 21851,
+  "hbcu_total": 5616,
+  "hbcu_share": 0.257,
+  "basis": "table1",
+  "totals": {
+    "all": 24689,
+    "us": 21851,
+    "foreign": 2220,
+    "unreported": 618
+  },
+  "validation": {
+    "n": 50,
+    "n_within": 50,
+    "tol": 0.2,
+    "median_abs_diff": 0.024577012835472534
+  },
+  "build_date": "2026-12-01"
+}
