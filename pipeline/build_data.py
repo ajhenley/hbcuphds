@@ -6,7 +6,7 @@ Builds data/processed/ from the NSF tables, the crosswalk and the raw IPEDS/HERD
 Inputs:
   data/raw/nsf/nsf22335-tab00{1,2,3,8}.xlsx   (committed)
   data/crosswalk.csv                          (committed, hand-checked)
-  data/raw/ipeds/C2001_A … C2011_A, IC2010, EF2010A, SFA0910, F0910_F1A, F0910_F2, EFIA2010
+  data/raw/ipeds/C2001_A … C2011_A, IC2010, EF2010A, SFA0910, F0910_F1A, F0910_F2, EFIA2010, FLAGS2010
   data/raw/herd/herd2010.csv
 Outputs: institutions.csv, fields.csv, validation.csv, national.json
 """

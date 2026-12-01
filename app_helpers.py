@@ -142,13 +142,20 @@ def rank_shift_counts(inst: pd.DataFrame) -> dict:
 def rank_shift_table(inst: pd.DataFrame) -> pd.DataFrame:
     """Table 2's 50 schools: rank by count vs. rank by yield among those same 50."""
     d = with_yield(inst[inst.in_table2])
-    d = d[d.yield_source != "none"].copy()
-    d["yield_rank"] = d["yield"].rank(ascending=False, method="min").astype(int)
+    # schools without a computable yield stay in the table, unranked (never treated as zero)
+    d["yield_rank"] = d["yield"].rank(ascending=False, method="min").astype("Int64")
     return d.sort_values("count_rank")
+
+
+def unplotted(inst: pd.DataFrame) -> list[str]:
+    """Listed schools (count or yield table) with no yield, so they can't be placed on a yield axis."""
+    d = with_yield(inst[inst.in_table2 | inst.in_table8])
+    return d.loc[d.yield_source == "none", "display_name"].tolist()
 
 
 def fig_rank_shift(inst: pd.DataFrame) -> go.Figure:
     d = rank_shift_table(inst)
+    d = d[d.yield_rank.notna()]
     fig = go.Figure()
     for hbcu in (False, True):
         g = d[d.hbcu == hbcu]
@@ -242,3 +249,27 @@ def profile_facts(inst: pd.DataFrame, fields: pd.DataFrame, name: str) -> dict:
         "field_appearances": [(f, int(k), int(c)) for f, k, c in zip(fa.field, fa["rank"], fa["count"])],
         "measures": measures,
     }
+
+
+SOURCE_LABEL = {"published": "NSF published", "computed": "reconstructed from IPEDS", "none": "not available"}
+FLAG_LABEL = {"combined_campus": "combined campuses", "incomplete_years": "missing IPEDS years",
+              "no_ipeds_match": "no IPEDS match"}
+
+
+def flag_text(flag: str) -> str:
+    return ", ".join(FLAG_LABEL.get(f, f) for f in (flag or "").split(";") if f)
+
+
+def profile_lead(p: dict) -> str:
+    kind = "an HBCU" if p["hbcu"] else "not an HBCU"
+    if p["count"] is None:
+        return (f"{p['display_name']} ({kind}) appears only in NSF's top-10 field lists, so it has no overall count "
+                "or yield here.")
+    rank = (f"rank {p['count_rank']} by count" if p["count_rank"] else "not in NSF's top 50 by count")
+    lead = (f"{p['display_name']} ({kind}) was the undergraduate school of {p['count']} Black research doctorate "
+            f"recipients in 2010–20 ({rank}). ")
+    if p["iyr"] is None:
+        why = flag_text(p["iyr_flag"]) or "no Black bachelor's degrees recorded"
+        return lead + f"Its yield can't be computed ({why})."
+    return lead + (f"Its yield is {p['iyr']:.1f} PhDs per 100 Black bachelor's degrees "
+                   f"({SOURCE_LABEL[p['iyr_source']]}).")

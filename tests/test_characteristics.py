@@ -17,9 +17,14 @@ def raw(tmp_path):
     write(ip, "ef2010a_rv.csv", pd.DataFrame({"UNITID": [1, 1, 2], "EFALEVEL": [2, 12, 2],
                                               "EFTOTLT": [5000, 900, 1000], "EFBKAAT": [500, 50, 900]}))
     write(ip, "sfa0910_rv.csv", pd.DataFrame({"UNITID": [1, 2], "UPGRNTN": [1000, 600], "UPGRNTP": [20, 60]}))
-    write(ip, "f0910_f1a_rv.csv", pd.DataFrame({"UNITID": [1], "F1C011": [60_000_000], "F1H02": [""]}))
+    write(ip, "f0910_f1a_rv.csv", pd.DataFrame({"UNITID": [1, 4], "F1C011": [60_000_000, 9_000_000],
+                                                 "F1H02": ["", 4_000_000]}))
     write(ip, "f0910_f2_rv.csv", pd.DataFrame({"UNITID": [2], "F2E011": [10_000_000], "F2H02": [50_000_000]}))
-    write(ip, "efia2010_rv.csv", pd.DataFrame({"UNITID": [1, 2], "FTEUG": [5000, 1000], "FTEGD": [1000, 0]}))
+    write(ip, "efia2010_rv.csv", pd.DataFrame({"UNITID": [1, 2, 3, 4], "FTEUG": [5000, 1000, 2000, 800],
+                                               "FTEGD": [1000, 0, 0, 0]}))
+    # unit 1 is a finance parent covering itself and child 3; unit 4 is a partial child of some other parent
+    write(ip, "flags2010.csv", pd.DataFrame({"UNITID": [1, 2, 3, 4], "PRCH_F": [1, -2, 2, 3],
+                                             "IDX_F": [1, -2, 1, 99]}))
     write(hd, "herd2010.csv", pd.DataFrame({"inst_id": ["000001", "000001", "000002", "008802"],
                                             "ipeds_unitid": [1, 1, 2, None],
                                             "questionnaire_no": ["01.g", "01.a", "01.g", "01.g"],
@@ -42,6 +47,17 @@ def test_herd_rows_missing_unitid_use_fix_map(raw):
     assert p.loc[204796, "rd_total_k"] == 755_194
 
 
+def test_finance_parent_uses_fte_of_all_covered_units(raw):
+    parts = build_characteristic_parts({1, 2}, raw).set_index("unitid")
+    assert parts.loc[1, "fte_finance"] == 6000 + 2000
+    assert parts.loc[2, "fte_finance"] == 1000
+
+
+def test_finance_child_has_no_finance(raw):
+    p = build_characteristic_parts({3, 4}, raw).set_index("unitid")
+    assert p[["instr_spend", "endowment"]].isna().all().all()
+
+
 def test_rates_single_campus(raw):
     parts = build_characteristic_parts({1, 2}, raw)
     xw = pd.DataFrame({"nsf_name": ["A", "B"], "unitid": pd.array([1, 2], dtype="Int64"), "combined": False})
@@ -49,7 +65,7 @@ def test_rates_single_campus(raw):
     assert c.loc["A", "admit_rate"] == pytest.approx(0.25)
     assert c.loc["A", "black_share_ug"] == pytest.approx(0.10)
     assert c.loc["A", "pell_share"] == pytest.approx(0.20)
-    assert c.loc["A", "instr_spend_per_fte"] == pytest.approx(10_000)
+    assert c.loc["A", "instr_spend_per_fte"] == pytest.approx(60_000_000 / 8000)
     assert np.isnan(c.loc["A", "endowment_per_fte"])
     assert c.loc["B", "endowment_per_fte"] == pytest.approx(50_000)
 

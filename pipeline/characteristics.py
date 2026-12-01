@@ -8,6 +8,7 @@ Sources (in data/raw/ipeds/ and data/raw/herd/; revised _rv files win):
   F0910_F1A   F1C011 instruction, F1H02 endowment (public, GASB)
   F0910_F2    F2E011 instruction, F2H02 endowment (private, FASB)
   EFIA2010    FTEUG + FTEGD                   → FTE denominator
+  FLAGS2010   PRCH_F, IDX_F                   → finance parent/child reporting
   HERD 2010   questionnaire 01.g              → total R&D, $ thousands
 
 Counts and dollars are gathered per UNITID first and then summed per NSF entry, so combined campuses
@@ -21,7 +22,7 @@ import pandas as pd
 from pipeline.ipeds import _num, _read_ipeds
 
 PART_COLS = ["applicants", "admits", "ug_total", "ug_black", "pell_n", "pell_base",
-             "instr_spend", "endowment", "fte", "rd_total_k"]
+             "instr_spend", "endowment", "fte", "fte_finance", "rd_total_k"]
 RATE_COLS = ["admit_rate", "black_share_ug", "pell_share", "instr_spend_per_fte",
              "endowment_per_fte", "rd_total_k"]
 
@@ -66,6 +67,18 @@ def build_characteristic_parts(unitids: set[int], raw: Path) -> pd.DataFrame:
     efia = _cols(_one(ip, "efia2010"), {"FTEUG": "fteug", "FTEGD": "ftegd"})
     efia["fte"] = efia[["fteug", "ftegd"]].sum(axis=1, min_count=1)
     efia = efia[["unitid", "fte"]]
+
+    # IPEDS finance parent/child reporting (FLAGS2010): a parent (PRCH_F 1) reports finance for every unit whose
+    # IDX_F points to it, so its per-FTE denominator is their summed FTE. A child (PRCH_F 2 full, 3 partial) has
+    # finance held partly or wholly by its parent, so its own finance figures are dropped rather than understated.
+    flags = _cols(_one(ip, "flags2010"), {"PRCH_F": "prch_f", "IDX_F": "idx_f"})
+    covered = flags[flags["prch_f"].isin([1, 2, 3])].merge(efia, on="unitid", how="left")
+    parent_fte = covered.groupby("idx_f")["fte"].sum(min_count=1)
+    parents = set(flags.loc[flags["prch_f"] == 1, "unitid"].dropna().astype(int))
+    children = set(flags.loc[flags["prch_f"].isin([2, 3]), "unitid"].dropna().astype(int))
+    efia["fte_finance"] = [parent_fte.get(u, np.nan) if int(u) in parents else f
+                           for u, f in zip(efia["unitid"], efia["fte"])]
+    fin = fin[~fin["unitid"].astype(int).isin(children)]
     herd = pd.read_csv(herd_dir / "herd2010.csv", usecols=["inst_id", "ipeds_unitid", "questionnaire_no", "data"],
                        dtype={"inst_id": str}, low_memory=False)
     fix = pd.to_numeric(herd["inst_id"], errors="coerce").map(HERD_UNITID_FIX)
@@ -91,7 +104,7 @@ def characteristics_for(xwalk: pd.DataFrame, parts: pd.DataFrame) -> pd.DataFram
     out["admit_rate"] = _ratio(s["admits"], s["applicants"])
     out["black_share_ug"] = _ratio(s["ug_black"], s["ug_total"])
     out["pell_share"] = _ratio(s["pell_n"], s["pell_base"])
-    out["instr_spend_per_fte"] = _ratio(s["instr_spend"], s["fte"])
-    out["endowment_per_fte"] = _ratio(s["endowment"], s["fte"])
+    out["instr_spend_per_fte"] = _ratio(s["instr_spend"], s["fte_finance"])
+    out["endowment_per_fte"] = _ratio(s["endowment"], s["fte_finance"])
     out["rd_total_k"] = s["rd_total_k"]
     return out.reset_index()[["nsf_name"] + RATE_COLS]

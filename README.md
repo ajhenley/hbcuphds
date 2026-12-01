@@ -31,7 +31,7 @@ jupyter lab notebooks/hbcu_phd_origins_analysis.ipynb
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 streamlit run app.py
-pytest            # 52 tests: parsers, IPEDS loader, yield, validation, build outputs, app
+pytest            # 58 tests: parsers, IPEDS loader, yield, validation, build outputs, app
 ```
 
 The processed data in `data/processed/` is committed, so the app runs immediately.
@@ -45,7 +45,7 @@ The processed data in `data/processed/` is committed, so the app runs immediatel
 1. NSF tables are committed in `data/raw/nsf/`.
 2. Download the IPEDS files into `data/raw/ipeds/` from `https://nces.ed.gov/ipeds/datacenter/data/{FILE}.zip` and unzip them:
    - `C2001_A` through `C2011_A` (completions)
-   - `HD2011`, `IC2010`, `EF2010A`, `SFA0910`, `F0910_F1A`, `F0910_F2`, `EFIA2010`
+   - `HD2011`, `IC2010`, `EF2010A`, `SFA0910`, `F0910_F1A`, `F0910_F2`, `EFIA2010`, `FLAGS2010`
 3. Download HERD FY2010 into `data/raw/herd/` from `https://ncses.nsf.gov/821/assets/0/files/higher_education_r_and_d_2010.zip`.
 4. Run `python pipeline/build_data.py`. It prints the validation result as it goes.
 

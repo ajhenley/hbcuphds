@@ -5,7 +5,7 @@ import pandas as pd
 
 from app_helpers import (
     TRUNCATION_NOTE, fig_count_vs_yield, fig_field_top10, fig_rank_shift, fig_yield_vs,
-    rank_shift_counts, yield_value,
+    rank_shift_counts, rank_shift_table, yield_value,
 )
 
 PROCESSED = Path(__file__).resolve().parents[1] / "data" / "processed"
@@ -75,3 +75,41 @@ def test_profile_table3_only_school():
 def test_profile_published_yield_school():
     p = profile_facts(INST, FIELDS, "Spelman C.")
     assert p["iyr_source"] == "published" and p["iyr"] == 7.9 and p["iyr_computed"] is not None
+
+
+from app_helpers import profile_lead, unplotted  # noqa: E402
+
+PSU = "Pennsylvania State U., University Park and Hershey Medical Center"
+
+
+def inst_with_missing_yield():
+    d = INST.copy()
+    d.loc[d.nsf_name == PSU, ["iyr_computed", "black_ba_2001_11"]] = np.nan
+    d.loc[d.nsf_name == PSU, "iyr_flag"] = "no_ipeds_match"
+    return d
+
+
+def test_rank_shift_table_keeps_school_without_yield():
+    t = rank_shift_table(inst_with_missing_yield())
+    assert len(t) == INST.in_table2.sum()
+    row = t[t.nsf_name == PSU].iloc[0]
+    assert pd.isna(row["yield"]) and pd.isna(row["yield_rank"])
+    assert t["yield_rank"].max() == len(t) - 1
+
+
+def test_unplotted_lists_schools_without_yield():
+    assert unplotted(inst_with_missing_yield()) == [INST.set_index("nsf_name").loc[PSU, "display_name"]]
+    assert unplotted(INST) == []
+
+
+def test_profile_lead_count_without_yield():
+    p = profile_facts(inst_with_missing_yield(), FIELDS, PSU)
+    lead = profile_lead(p)
+    assert "105 Black research doctorate recipients" in lead and "no IPEDS match" in lead
+    assert "only in NSF's top-10 field lists" not in lead
+
+
+def test_profile_lead_field_only_and_yield_list_only():
+    assert "only in NSF's top-10 field lists" in profile_lead(profile_facts(INST, FIELDS, "Alabama A&M U."))
+    lead = profile_lead(profile_facts(INST, FIELDS, "Massachusetts Institute of Technology"))
+    assert "not in NSF's top 50 by count" in lead and "rank —" not in lead

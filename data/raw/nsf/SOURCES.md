@@ -65,8 +65,14 @@ Spot-checked and confirmed by Alton J. Henley, 2026-12-01.
 For combined campuses, counts and dollars are summed before the ratios are taken. HERD 2010 leaves the IPEDS
 UNITID blank for five institutions, which are mapped by HERD inst_id (`HERD_UNITID_FIX` in
 `pipeline/characteristics.py`): Texas A&M, Ohio State, Johns Hopkins, William & Mary, Vanderbilt. Oakwood
-University has no HERD full-survey record, so its R&D is missing. Percentages exclude students of unknown race,
-which lowers the Black share at some HBCUs (for example, Spelman 88%: 188 of 2,177 undergraduates had unknown race in fall 2010).
+University has no HERD full-survey record, so its R&D is missing. Students of unknown race count in the
+denominator, which lowers the Black share at some HBCUs (for example, Spelman 88%: 188 of 2,177 undergraduates had unknown race in fall 2010).
 
 Raw files: IPEDS from https://nces.ed.gov/ipeds/datacenter/data/{FILE}.zip. HERD 2010 from
 https://ncses.nsf.gov/821/assets/0/files/higher_education_r_and_d_2010.zip
+
+**Finance parent/child reporting (FLAGS2010 PRCH_F / IDX_F).** A parent reporter (PRCH_F 1) files finance for every unit
+whose IDX_F points to it, so its per-FTE denominator sums those units' FTE: Penn State 214777 (23 units), Rutgers
+186380 (3), Southern University 160621 (2). Child reporters (PRCH_F 2 or 3) have finance held wholly or partly by a
+parent, so their instruction spending and endowment are set to missing: UC Berkeley 110635 (partial child of the UC system).
+Completions, enrollment and SFA have no parent/child reporting for any crosswalk school (PRCH_C/EF/SFA = -2).

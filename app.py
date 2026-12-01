@@ -9,7 +9,8 @@ import plotly.graph_objects as go  # noqa: F401  (figures come from app_helpers)
 import streamlit as st
 
 from app_helpers import (
-    CHART_CONFIG, MEASURES, TRUNCATION_NOTE, correlations, fig_count_vs_yield, fig_field_top10,
+    CHART_CONFIG, MEASURES, SOURCE_LABEL, TRUNCATION_NOTE, correlations, fig_count_vs_yield, fig_field_top10,
+    flag_text, profile_lead, unplotted,
     fig_rank_shift, fig_yield_vs, fmt_iyr, fmt_measure, profile_facts, rank_shift_counts, rank_shift_table,
     with_yield,
 )
@@ -86,9 +87,13 @@ with tab_cy:
             "Hollow dots are schools NSF didn't list (their yield is under 3.5), recomputed here from IPEDS with "
             "NSF's method.")
     st.plotly_chart(fig_count_vs_yield(inst, pick), config=CHART_CONFIG, width="stretch")
+    missing = unplotted(inst)
+    if missing:
+        st.caption(f"{len(missing)} listed school(s) have no computable yield and aren't plotted: "
+                   f"{', '.join(missing)}. See the table view.")
 
     section("The same 50 schools, reordered",
-            "NSF's top 50 by count, ranked first by count and then by yield among those same 50.")
+            "NSF's top 50 by count, ranked first by count and then by yield among those with a yield.")
     st.plotly_chart(fig_rank_shift(inst), config=CHART_CONFIG, width="stretch")
 
     with st.expander("Table view"):
@@ -96,10 +101,11 @@ with tab_cy:
         st.dataframe(pd.DataFrame({
             "Institution": tbl.display_name, "HBCU": tbl.hbcu.map({True: "Yes", False: "No"}),
             "Black PhD recipients": tbl["count"], "Rank by count": tbl.count_rank,
-            "Yield": tbl["yield"].map(fmt_iyr),
-            "Yield source": tbl.yield_source.map({"published": "NSF published",
-                                                  "computed": "Reconstructed from IPEDS"}),
-            "Rank by yield (of these 50)": tbl.yield_rank}), hide_index=True, width="stretch")
+            "Yield, NSF published": tbl["iyr_published"].map(fmt_iyr),
+            "Yield, reconstructed from IPEDS": tbl["iyr_computed"].map(fmt_iyr),
+            "Rank by yield": tbl.yield_rank.astype(object).where(tbl.yield_rank.notna(), "—"),
+            "Flag": tbl.iyr_flag.fillna("").map(flag_text).replace("", "—")}),
+            hide_index=True, width="stretch")
 
 # 2. What goes with yield
 with tab_why:
@@ -143,22 +149,10 @@ with tab_stem:
     st.dataframe(summary, hide_index=True, width="stretch")
 
 # 4. Profile
-SOURCE_LABEL = {"published": "NSF published", "computed": "reconstructed from IPEDS", "none": "not available"}
-FLAG_LABEL = {"combined_campus": "combined campuses", "incomplete_years": "missing IPEDS years",
-              "no_ipeds_match": "no IPEDS match"}
-
 with tab_card:
     p = profile_facts(inst, fields, pick)
-    kind = "an HBCU" if p["hbcu"] else "not an HBCU"
-    if p["count"] is not None and p["iyr"] is not None:
-        lead = (f"{p['display_name']} ({kind}) was the undergraduate school of {p['count']} Black research doctorate "
-                f"recipients in 2010–20, rank {p['count_rank'] or '—'} by count. Its yield is {p['iyr']:.1f} PhDs per "
-                f"100 Black bachelor's degrees ({SOURCE_LABEL[p['iyr_source']]}).")
-    else:
-        lead = (f"{p['display_name']} ({kind}) appears only in NSF's top-10 field lists, so it has no overall count "
-                "or yield here.")
-    section(p["display_name"], lead)
-    flag = ", ".join(FLAG_LABEL[f] for f in p["iyr_flag"].split(";") if f)
+    section(p["display_name"], profile_lead(p))
+    flag = flag_text(p["iyr_flag"])
     yield_note = SOURCE_LABEL[p["iyr_source"]]
     if p["iyr_rank_published"]:
         yield_note += f", NSF rank {p['iyr_rank_published']}"
@@ -207,6 +201,9 @@ with tab_about:
   categories during this period. The loader uses CRACE03+CRACE04 (2001–07), the derived DVCBKM+DVCBKW (2008–10)
   and CBKAAT (2011).
 - **Institution measures** (around 2010): IPEDS IC2010, EF2010A, SFA0910, F0910 finance and EFIA2010 FTE; NSF HERD FY2010 R&D.
+  Where IPEDS finance is reported by a parent for several campuses (FLAGS2010), spending and endowment per FTE use the
+  FTE of every campus the parent covers (Penn State, Rutgers, Southern University). Where a school's finance is
+  partly held by a parent (UC Berkeley), those two measures are left blank rather than understated.
 
 **Yield (institutional-yield ratio)**
 
@@ -242,7 +239,9 @@ In every chart, solid marks are NSF-published values and hollow marks are recons
 - **Pooled years.** Everything covers 2010–20 as one period. Public NSF tables don't give these counts by year.
 - **Population.** U.S. citizens and permanent residents only. Carnegie classes are 2018 Basic, as in NSF's tables.
 - **No field-level yield.** IPEDS bachelor's counts don't map onto doctoral fields, so field views show counts only.
-- **Race shares** exclude students of unknown race, which lowers the Black share at some HBCUs.
+- **Race shares** count students of unknown race in the denominator, which lowers the Black share at some HBCUs.
+- **Finance** figures come from two accounting standards (GASB for public, FASB for private institutions), which aren't
+  fully comparable.
 - **NSF's query tool** (which might allow a by-year view) blocks automated access and wasn't used.
 
 **What public data can't answer**
