@@ -6,6 +6,8 @@ HBCUs produce the most Black research doctorate recipients: 19 of the top 50 und
 
 It's a companion to the [HBCU & R1 Benchmarking Dashboard](https://github.com/ajhenley/hbcu-r1-dashboard).
 
+Live on streamlit [here](https://hbcuphds.streamlit.app/).
+
 ## Views
 
 - **Count vs. yield.** Every listed school plotted by count and yield, plus the same 50 schools reranked by yield. Solid marks are NSF-published yields. Hollow marks are yields reconstructed from IPEDS for schools NSF didn't list.
