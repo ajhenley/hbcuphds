@@ -338,3 +338,30 @@ table.score td.m {
     font-size: 1.6rem;
   }
 }
+
+/* stat tiles on the white page (hbcu-phd-origins) */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.2rem 0 1.6rem;
+}
+.stat {
+  background: var(--tint);
+  border-radius: 8px;
+  padding: .9rem 1rem;
+}
+.stat-v {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.stat-l {
+  font-size: .86rem;
+  color: var(--ink-2);
+  line-height: 1.35;
+}
+@media (max-width: 900px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
