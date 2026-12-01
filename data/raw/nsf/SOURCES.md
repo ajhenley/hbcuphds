@@ -34,3 +34,19 @@ MIT = 691.
 
 Table 1 has a row "Historically Black colleges and universities". 25.7% of U.S.-origin Black doctorate
 recipients (21,851) have HBCU baccalaureate origins. → `parse_national` basis = `"table1"`.
+
+## Validation of reconstructed IYR (2026-12-01)
+
+The IYR method was rerun on the 50 Table 8 institutions using the IPEDS Completions files C2001_A–C2011_A (revised `_rv`
+files where they exist; Black bachelor's = award level 5, first major, CIP 99; race columns per year as in
+`pipeline/ipeds.py`). Results: **50 of 50 within ±0.2 IYR points; median absolute difference 0.025.**
+MIT's denominator is 691, matching NSF's footnote exactly. The tolerance stayed at its planned 0.2.
+
+## Crosswalk
+
+`data/crosswalk.csv`, matched against IPEDS HD2011 (4-year). 72 exact name matches, plus 15 rows hand-resolved with
+notes. Combined NSF entries:
+- Penn State "University Park and Hershey Medical Center" → main campus 214777 only. The College of Medicine (214616)
+  awards no bachelor's degrees.
+- Texas A&M "College Station and Health Science Center" → 228723 + 223214, summed (TAMHSC: 14 Black bachelor's, 2001–11).
+Spot-checked and confirmed by Alton J. Henley, 2026-12-01.
