@@ -1,7 +1,7 @@
 # HBCU PhD Origins — Design
 
 Date: 2026-12-01
-Author: Alton J. Henley (with Claude)
+Author: Alton J. Henley
 Status: draft for approval
 
 ## Intent
@@ -104,7 +104,7 @@ and 8** (numerator from the NSF count, denominator from IPEDS Black bachelor's d
 
 NSF tables list abbreviated names ("U. Maryland, College Park") and no IPEDS UNITID. The project
 needs a crosswalk (about 80 institutions in the union of Tables 2, 3 and 8), stored as a CSV in the
-repo with a `confidence` and `note` column. **Process (Claude's call):** the builder matches each
+repo with a `confidence` and `note` column. **Process:** the builder matches each
 school by name plus city/state against IPEDS HD and flags uncertain or combined-campus cases
 ("Texas A&M U., College Station and Health Science Center"). **Checkpoint:** Alton spot-checks the
 flagged rows before validation and yield computation run. Every combined-campus decision is
@@ -174,7 +174,7 @@ automated access) select individual baccalaureate institutions and cross them wi
 - Audience: academics. Purpose: show serious analytics capability.
 - Compute IYR from IPEDS for all listed schools (including Howard), validated against Table 8 and visibly distinguished from NSF-published values.
 
-## Claude's calls (open to correction)
+## Design calls (open to correction)
 
 - Black recipients only. Pooled 2010–20 snapshot unless the query-tool check says otherwise.
 - The five views above and their order.

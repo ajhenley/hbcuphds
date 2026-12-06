@@ -23,7 +23,6 @@
 - Palette (from the R1 app): `FOCUS="#2a78d6"` marks the selected school, `REFERENCE="#eb6834"` marks HBCUs, `PEER="#a9b0ba"` marks non-HBCUs, `INK="#1b2433"`, `GRID="#e6eaef"`. Typeface: Public Sans, bundled in `static/fonts/` (copied from the reference).
 - Field views are count-only. There is no field-level yield.
 - Any analysis across characteristics is labeled descriptive and carries the truncation note (Task 6).
-- Commit message trailer: `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`
 
 ## Review Focus
 
